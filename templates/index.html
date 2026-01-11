@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Junior - Automated Machine Learning</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <video autoplay muted loop id="bg-video">
+        <source src="/static/videos/blue%20matrix.mp4" type="video/mp4">
+    </video>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-robot"></i> ML Junior</h1>
+            <p>Your friendly machine learning assistant</p>
+        </header>
+
+        <div class="workflow-steps">
+            <div class="step active" id="step1">Upload Data</div>
+            <div class="step" id="step2">Clean Data</div>
+            <div class="step" id="step3">Select Model</div>
+            <div class="step" id="step4">Configure</div>
+            <div class="step" id="step5">Results</div>
+        </div>
+
+        <!-- Step 1: Upload Data -->
+        <div class="step-content" id="step1-content">
+            <div class="upload-box">
+                <input type="file" id="file-upload" accept=".csv,.xlsx">
+                <label for="file-upload"><i class="fas fa-cloud-upload-alt"></i> Choose File</label>
+                <span id="file-name">No file chosen</span>
+                <button id="upload-btn"><i class="fas fa-upload"></i> Upload</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Clean Data -->
+        <div class="step-content hidden" id="step2-content">
+            <div class="data-preview">
+                <table id="data-preview-table"></table>
+            </div>
+            <div class="data-stats">
+                <h3><i class="fas fa-chart-bar"></i> Data Statistics</h3>
+                <div id="missing-values"></div>
+                <div class="cleaning-options" id="cleaning-options">
+                    <h4><i class="fas fa-broom"></i> Cleaning Options</h4>
+                    <div>
+                        <input type="radio" name="na-action" id="remove-na" checked>
+                        <label for="remove-na">Remove rows with missing values</label>
+                    </div>
+                    <div>
+                        <input type="radio" name="na-action" id="impute-na">
+                        <label for="impute-na">Impute missing values</label>
+                        <select id="impute-method" disabled>
+                            <option value="mean">Mean</option>
+                            <option value="median">Median</option>
+                            <option value="mode">Mode</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="no-cleaning-needed" style="display: none;">
+                    <h4><i class="fas fa-check-circle"></i> Your data is already clean!</h4>
+                    <p>No missing values were found in your dataset.</p>
+                    <button id="continue-btn" class="btn-continue"><i class="fas fa-arrow-right"></i> Continue to Model Selection</button>
+                </div>
+                <button id="clean-btn"><i class="fas fa-broom"></i> Clean Data</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Select Model -->
+        <div class="step-content hidden" id="step3-content">
+            <div class="model-selection">
+                <h3><i class="fas fa-project-diagram"></i> Select Machine Learning Model</h3>
+                <div class="model-categories">
+                    <button class="category-btn active" data-category="supervised">
+                        <i class="fas fa-chart-line"></i> Supervised
+                    </button>
+                    <button class="category-btn" data-category="unsupervised">
+                        <i class="fas fa-project-diagram"></i> Unsupervised
+                    </button>
+                    <button class="category-btn" data-category="deep">
+                        <i class="fas fa-brain"></i> Deep Learning
+                    </button>
+                </div>
+                
+                <div class="model-options supervised">
+                    <select id="supervised-models">
+                        <option value="linear">Linear Regression</option>
+                        <option value="logistic">Logistic Regression</option>
+                        <option value="decision-tree">Decision Tree</option>
+                        <option value="random-forest">Random Forest</option>
+                        <option value="xgboost">XGBoost</option>
+                        <option value="svm">Support Vector Machine (SVM)</option>
+                        <option value="knn">k-Nearest Neighbors</option>
+                        <option value="naive-bayes">Naive Bayes</option>
+                    </select>
+                </div>
+                
+                <div class="model-options unsupervised hidden">
+                    <select id="unsupervised-models">
+                        <option value="kmeans">K-Means Clustering</option>
+                        <option value="pca">Principal Component Analysis (PCA)</option>
+                    </select>
+                </div>
+                
+                <div class="model-options deep hidden">
+                    <select id="deep-models">
+                        <option value="mlp">Neural Network (MLP)</option>
+                        <option value="cnn">Convolutional Neural Network (CNN)</option>
+                        <option value="rnn">Recurrent Neural Network (RNN/LSTM)</option>
+                    </select>
+                </div>
+                
+                <button id="select-model-btn"><i class="fas fa-check"></i> Select Model</button>
+            </div>
+        </div>
+
+        <!-- Step 4: Configure Model -->
+        <div class="step-content hidden" id="step4-content">
+            <div class="model-configuration">
+                <h3 id="config-model-name"><i class="fas fa-cog"></i> Configure Model</h3>
+                <div id="model-config-options"></div>
+                <button id="run-model-btn"><i class="fas fa-play"></i> Run Model</button>
+            </div>
+        </div>
+
+        <!-- Step 5: Results -->
+        <div class="step-content hidden" id="step5-content">
+            <div class="model-results">
+                <h3><i class="fas fa-chart-pie"></i> Model Results</h3>
+                <div id="results-container">
+                    <div id="metrics-display"></div>
+                    <div id="visualization"></div>
+                </div>
+                <div class="result-actions">
+                    <button id="download-results-btn"><i class="fas fa-download"></i> Download Results</button>
+                    <button id="new-analysis-btn"><i class="fas fa-redo"></i> New Analysis</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
